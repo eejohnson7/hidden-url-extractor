@@ -1,0 +1,25 @@
+from bs4 import BeautifulSoup # type: ignore
+
+def extract_hidden_url(html_content):
+    soup = BeautifulSoup(html_content, 'capture_the_flag.html')
+    url_parts = []
+
+    # Find all <b> and <code> tags with the 'value' attribute
+    tags = soup.find_all(['b', 'code'], {'value': True})
+
+    for tag in tags:
+        value = tag.get('value')
+        if value:
+            url_parts.append(value)
+
+    # Join the parts to form the URL
+    hidden_url = ''.join(url_parts)
+    return hidden_url
+
+# Read the HTML file
+with open('input.html', 'r') as file:
+    html_content = file.read()
+
+# Extract the hidden URL
+hidden_url = extract_hidden_url(html_content)
+print(f"Hidden URL: {hidden_url}")
